@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Brain Stroke Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6a7ce2, #7a5cc8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 460px;
+            max-width: 92%;
+            padding: 32px 28px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 22px;
+        }
+
+        .scan-image {
+            margin: 18px 0;
+        }
+
+        .scan-image img {
+            width: 300px;
+            max-width: 100%;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #f5f7ff;
+            border-left: 4px solid #6366f1;
+            text-align: left;
+        }
+
+        .result-box p {
+            margin: 6px 0;
+            font-size: 15px;
+            color: #374151;
+        }
+
+        .confidence {
+            font-weight: 700;
+            color: #4338ca;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 24px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #6a7ce2, #7a5cc8);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            opacity: 0.95;
+        }
+
+        .emoji {
+            font-size: 22px;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="title">
+        <span class="emoji">🧠</span> Analysis Result
+    </div>
+    <div class="subtitle">
+        AI-powered Stroke Detection Summary
+    </div>
+
+    <div class="scan-image">
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}"
+             alt="Brain Scan">
+    </div>
+
+    <div class="result-box">
+        <p><b>Stroke Type:</b> {{ result }}</p>
+        <p class="confidence">Confidence: {{ confidence }}%</p>
+    </div>
+
+    <a href="/" class="btn">Analyze Another Scan</a>
+</div>
+
+</body>
+</html>
